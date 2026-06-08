@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Event Registration System</h1>
+        
+        <!-- Create Event Section -->
+        <div class="section">
+            <h2>Create Event</h2>
+            <form id="createEventForm">
+                <div class="form-group">
+                    <label for="eventName">Event Name:</label>
+                    <input type="text" id="eventName" name="event_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="totalSeats">Total Seats:</label>
+                    <input type="number" id="totalSeats" name="total_seats" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDate">Event Date:</label>
+                    <input type="datetime-local" id="eventDate" name="event_date" required>
+                </div>
+                <button type="submit">Create Event</button>
+            </form>
+            <div id="createEventMessage" class="message"></div>
+        </div>
+        
+        <!-- Register for Event Section -->
+        <div class="section">
+            <h2>Register for Event</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="userName">User Name:</label>
+                    <input type="text" id="userName" name="user_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventId">Event ID:</label>
+                    <select id="eventId" name="event_id" required>
+                        <option value="">Select an event</option>
+                    </select>
+                </div>
+                <button type="submit">Register</button>
+            </form>
+            <div id="registerMessage" class="message"></div>
+        </div>
+        
+        <!-- View Events Section -->
+        <div class="section">
+            <h2>View Events</h2>
+            <div class="filters">
+                <label>
+                    <input type="checkbox" id="upcomingOnly"> Show upcoming events only
+                </label>
+                <button id="refreshEvents">Refresh Events</button>
+            </div>
+            <div id="eventsList"></div>
+        </div>
+        
+        <!-- Cancel Registration Section -->
+        <div class="section">
+            <h2>Cancel Registration</h2>
+            <form id="cancelForm">
+                <div class="form-group">
+                    <label for="registrationId">Registration ID:</label>
+                    <input type="text" id="registrationId" name="registration_id" required>
+                </div>
+                <button type="submit">Cancel Registration</button>
+            </form>
+            <div id="cancelMessage" class="message"></div>
+        </div>
+        
+        <!-- View Registrations Section -->
+        <div class="section">
+            <h2>View Registrations for Event</h2>
+            <div class="form-group">
+                <label for="viewEventId">Select Event:</label>
+                <select id="viewEventId">
+                    <option value="">Select an event</option>
+                </select>
+            </div>
+            <button id="viewRegistrations">View Registrations</button>
+            <div id="registrationsList"></div>
+        </div>
+    </div>
+    
+    <script src="js/script.js"></script>
+</body>
+</html>
